@@ -147,4 +147,32 @@ CREATE TABLE IF NOT EXISTS `tabeladados` (
 ) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=latin1;
 
 
+-- Dados iniciais para testes.
+INSERT IGNORE INTO `turma` (`id_turma`, `codigoTurma`, `nomeTurma`)
+VALUES (1, 'T001', 'Turma de Testes');
+
+INSERT IGNORE INTO `professor`
+  (`id_professor`, `registroProfessor`, `nome`, `email`, `endereco`, `telefone`, `senha`)
+VALUES
+  (1, 'P001', 'Lucas Professor', 'lucas@gmail.com', 'Rua dos Testes, 100', '(35) 99999-0001',
+   '$2y$10$QetF4OFlthYJSEOuKP91bewKL1ztTxUtdV1XdqED9GXn.eaoqkzw2');
+
+INSERT IGNORE INTO `aluno`
+  (`id_aluno`, `matricula`, `nome`, `cpf`, `email`, `data_nascimento`, `endereco`, `cidade`,
+   `telefone`, `Turma_id_turma`, `senha`)
+VALUES
+  (1, 'A001', 'Marilia Aluna', '000.000.000-00', 'marilia@gmail.com', '2005-01-15',
+   'Rua dos Testes, 200', 'Machado', '(35) 99999-0002', 1,
+   '$2y$10$sqql00wjNs2DDn6Mx3/lhe0us.ehr.xlCXk.4h/ap.byszDc.r0vO');
+
+INSERT IGNORE INTO `disciplina`
+  (`id_disciplina`, `codigoDisciplina`, `nome`, `carga_horaria`, `professor`, `descricao`,
+   `semestre_periodo`, `Professor_id_professor`, `Turma_id_turma`)
+VALUES
+  (1, 'MAT001', 'Matematica', '60 horas', 'Lucas Professor',
+   'Disciplina inicial criada para testes.', '1', 1, 1);
+
+INSERT IGNORE INTO `matricula` (`Aluno_id_aluno`, `Disciplina_id_disciplina`)
+VALUES (1, 1);
+
 

@@ -1,0 +1,19 @@
+{
+  "name": "Docker SGA",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [8080, 3316],
+  "portsAttributes": {
+    "8080": {
+      "label": "SGA",
+      "onAutoForward": "openBrowser"
+    },
+    "3316": {
+      "label": "MySQL",
+      "onAutoForward": "silent"
+    }
+  },
+  "postCreateCommand": "docker compose up -d --build"
+}

@@ -40,7 +40,7 @@ function displayErrorPage($message, $homeUrl = 'index.php?controller=auth&action
     global $errorMessage, $homeUrlForButton;
     $errorMessage = $message;
     $homeUrlForButton = $homeUrl;
-    require __DIR__ . '/views/auth/error.php'; 
+    require __DIR__ . '/views/auth/Error.php'; 
     exit(); 
 }
 

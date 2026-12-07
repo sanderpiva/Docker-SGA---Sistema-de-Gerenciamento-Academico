@@ -5,7 +5,7 @@ require_once __DIR__ . '/../models/Prova.php';
 class Grafico_controller {
     public function viewProvasPorProfessorEDisciplina() {
         
-        include __DIR__ . '/../views/graficos/provasPorProfessorEDisciplina.php';
+        include __DIR__ . '/../views/graficos/ProvasPorProfessorEDisciplina.php';
     }
 
     public function dadosProvasPorProfessorEDisciplina() {

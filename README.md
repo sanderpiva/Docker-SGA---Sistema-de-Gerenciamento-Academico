@@ -4,7 +4,7 @@
 ![MySQL](https://img.shields.io/badge/mysql-%2300f.svg?style=for-the-badge&logo=mysql&logoColor=white)
 ![MVC](https://img.shields.io/badge/Architecture-MVC-green?style=for-the-badge)
 
-Este projeto consiste em um **Sistema de Gerenciamento Acadêmico (SGA)** completamente refatorado, rodando dentro de contêineres Docker. A aplicação segue o padrão de arquitetura **MVC (Model-View-Controller)** para garantir a organização e escalabilidade do código.
+Este projeto consiste em um **Sistema de Gerenciamento Acadêmico (SGA)** rodando dentro de contêineres Docker. A aplicação segue o padrão de arquitetura **MVC (Model-View-Controller)** para garantir a organização e escalabilidade do código.
 
 > **Nota de Privacidade:** Todos os dados presentes no banco de dados e utilizados neste sistema são **fictícios**, gerados exclusivamente para fins de simulação e desenvolvimento.
 > Praticamente, todos os dados pessoais foram obtidos através da plataforma [4Devs](https://www.4devs.com.br/).
@@ -16,26 +16,59 @@ Este projeto consiste em um **Sistema de Gerenciamento Acadêmico (SGA)** comple
 * **Gestão Acadêmica Completa:** Controle de alunos, professores e turmas.
 * **Integração com API de Clima:** Utiliza a [Open Meteo](https://open-meteo.com/) para exibir informações meteorológicas em tempo real.
 * **Gráficos de Desempenho:** Implementação de API de gráficos personalizada para monitorar a quantidade de provas aplicadas por professores em determinados períodos.
-* **Ambiente Dockerizado:** Fácil configuração e execução em qualquer máquina via Docker Compose.
+* **Ambiente Dockerizado:** Execução com Docker Compose, incluindo configuração para GitHub Codespaces.
 
 ---
 
 ## 🛠️ Configuração e Instalação
 
 ### Pré-requisitos
-* [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado e configurado.
+* Para executar em um Codespace: Docker disponível no ambiente padrão do Codespaces.
+* Para executar localmente: [Docker Desktop](https://www.docker.com/products/docker-desktop/) com Docker Compose.
 
-### Comandos no terminal
-#### Acessando diretório
-cd docker-sga
-#### Iniciando os serviços
-docker-compose up -d
+### Executando no GitHub Codespaces
+
+Ao criar um Codespace, a configuração em `.devcontainer` inicia os contêineres automaticamente. Se precisar iniciar ou reconstruir os serviços manualmente, execute na raiz do repositório:
+
+```bash
+docker compose up -d --build
+```
+
+A aplicação estará disponível pela porta encaminhada **8080**. Abra a aba **Portas** e clique em **Abrir no navegador**. Localmente, acesse `http://localhost:8080`.
+
+Para acompanhar a inicialização:
+
+```bash
+docker compose logs -f
+```
+
+Para encerrar os serviços:
+
+```bash
+docker compose down
+```
+
+Para remover também o volume persistente do banco de dados (isso apaga os dados armazenados):
+
+```bash
+docker compose down -v
+```
+
+### Executando localmente
+
+No diretório do projeto:
+
+```bash
+docker compose up -d --build
+```
+
+Acesse `http://localhost:8080`.
 
 ---
 
 ## 🗄️ Credenciais do Banco de Dados
 
-Configurações para acesso via Docker Desktop ou cliente SQL:
+O aplicativo conecta ao MySQL pelo nome do serviço `mysql`, usando estas configurações:
 
 | Campo | Valor |
 | :--- | :--- |
@@ -44,16 +77,27 @@ Configurações para acesso via Docker Desktop ou cliente SQL:
 | **Usuário** | `root` |
 | **Senha** | `rootpassword` |
 
+Para conectar ao banco a partir do Codespace ou da máquina local com um cliente SQL, use:
+
+| Campo | Valor |
+| :--- | :--- |
+| **Host** | `localhost` |
+| **Porta** | `3316` |
+| **Database** | `gerenciamento_academico_completo` |
+| **Usuário** | `root` |
+| **Senha** | `rootpassword` |
+
 ---
 
 ## 🔑 Acesso para Testes
 
-A seguir, sugestão de credenciais para o sistema. 
-Caso ao rodar o docker essas credenciais não estejam pré-configuradas, crie as suas próprias para explorar as permissões de cada nível:
+As credenciais abaixo já estão configuradas para desenvolvimento e teste:
 
 ### 🛡️ Administrador (ADM)
 * **Login:** `admin`
 * **Senha:** `admin123`
+
+O acesso de administrador é verificado diretamente pela aplicação. Professor e Aluno, por sua vez, são cadastrados no banco pela carga inicial do arquivo `src/sql/init.sql`.
 
 ### 👨‍🏫 Professor
 * **Login:** `lucas@gmail.com`
@@ -62,6 +106,14 @@ Caso ao rodar o docker essas credenciais não estejam pré-configuradas, crie as
 ### 🎓 Aluno
 * **Login:** `marilia@gmail.com`
 * **Senha:** `3456`
+
+A carga inicial também cria a turma de testes, a disciplina de Matemática e a matrícula do aluno. Ela é executada automaticamente somente quando o MySQL inicializa um volume vazio. Se já tinha iniciado o projeto antes dessas credenciais serem adicionadas, aplique a carga inicial no banco em execução:
+
+```bash
+docker compose exec -T mysql mysql -uroot -prootpassword < src/sql/init.sql
+```
+
+Esse comando preserva o volume existente; não é necessário apagar o banco para cadastrar as contas.
 ---
 ## 🚀 Algumas fotos do sistema operando
 <br><br>

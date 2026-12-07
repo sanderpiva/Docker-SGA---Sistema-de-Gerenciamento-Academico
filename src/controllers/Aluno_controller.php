@@ -103,7 +103,7 @@ class Aluno_controller
         
         $_SESSION['porcentagem_status'] = 1;
         
-        require_once __DIR__ . '/../views/aluno/matematica-estatica/Porcentagem.php';
+        require_once __DIR__ . '/../views/aluno/matematica-estatica/porcentagem.php';
     }
     // 🔥 Novo método para acessar Proporcao.php
     public function viewProporcao() {
@@ -115,7 +115,7 @@ class Aluno_controller
         
         $_SESSION['proporcao_status'] = 1;
         
-        require_once __DIR__ . '/../views/aluno/matematica-estatica/Proporcao.php';
+        require_once __DIR__ . '/../views/aluno/matematica-estatica/proporcao.php';
     }
 
     // 🔥 Novo método para acessar Prova.php
@@ -185,7 +185,7 @@ class Aluno_controller
         
         $erro_conexao = null; 
 
-        require_once __DIR__ . '/../views/aluno/dashboard_dinamico.php';
+        require_once __DIR__ . '/../views/aluno/Dashboard_dinamico.php';
     }
 
     public function detalheConteudoDinamico() {
@@ -217,7 +217,7 @@ class Aluno_controller
         }
         
         
-        require_once dirname(__DIR__) . DIRECTORY_SEPARATOR . 'views' . DIRECTORY_SEPARATOR . 'aluno' . DIRECTORY_SEPARATOR . 'detalhe_conteudo.php';
+        require_once dirname(__DIR__) . DIRECTORY_SEPARATOR . 'views' . DIRECTORY_SEPARATOR . 'aluno' . DIRECTORY_SEPARATOR . 'Detalhe_conteudo.php';
     }
 
     //EXERCICIOS DINAMICOS: TESTE

@@ -35,7 +35,7 @@ class ProfessorModel {
      */
     public function updateProfessor($data) {
         
-        $validationErrors = $this->validateProfessorUpdateData($data);
+        $validationErrors = $this->validateProfessorData($data);
         if (!empty($validationErrors)) {
             return $validationErrors;
         }
@@ -137,14 +137,14 @@ class ProfessorModel {
         $errors = "";
 
         $registro = trim($data["registroProfessor"] ?? "");
-        $nome     = trim($data["nomeProfessor"] ?? "");
-        $email    = trim($data["emailProfessor"] ?? "");
-        $endereco = trim($data["enderecoProfessor"] ?? "");
-        $telefone = trim($data["telefoneProfessor"] ?? "");
-        $senha    = $data["senha"] ?? "";
+        $nome     = trim($data["nome"] ?? "");
+        $email    = trim($data["email"] ?? "");
+        $endereco = trim($data["endereco"] ?? "");
+        $telefone = trim($data["telefone"] ?? "");
+        //$senha    = $data["senha"] ?? "";
 
         if ($registro === "" || $nome === "" || $email === "" ||
-            $endereco === "" || $telefone === "" || $senha === "") {
+            $endereco === "" || $telefone === "") {
             $errors .= "Todos os campos devem ser preenchidos.<br>";
         }
 

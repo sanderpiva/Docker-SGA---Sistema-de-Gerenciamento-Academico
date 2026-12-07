@@ -75,7 +75,7 @@ class ADM_controller
         $isUpdating = false; 
         $professorData = []; 
         $errors = "";                
-        require_once __DIR__ . '/../views/adm/register_professor.php';
+        require_once __DIR__ . '/../views/adm/Register_professor.php';
     }
 
     public function showEditFormProfessor($id) {
@@ -83,7 +83,7 @@ class ADM_controller
             $professorData = $this->professorModel->getProfessorById($id); 
             if ($professorData) {
                 $isUpdating = true;
-                include __DIR__ . '/../views/adm/register_professor.php';
+                include __DIR__ . '/../views/adm/Register_professor.php';
             } else {
                 displayErrorPage("Professor não encontrado.", 'index.php?controller=adm&action=listProfessor');
             }
@@ -133,7 +133,7 @@ class ADM_controller
                 $errors = is_string($resultado) ? $resultado : "Erro ao atualizar professor.";
                 $professorData = $_POST;
                 $isUpdating = true;
-                include __DIR__ . '/../views/adm/register_professor.php';
+                include __DIR__ . '/../views/adm/Register_professor.php';
             }
             exit();
         }
@@ -145,7 +145,7 @@ class ADM_controller
         $isUpdating = false;
         $alunoData = [];
         $turmas = $this->turmaModel->getAllTurmas(); 
-        require_once __DIR__ . '/../views/adm/register_aluno.php';
+        require_once __DIR__ . '/../views/adm/Register_aluno.php';
     }
 
     public function showEditFormAluno($id) {
@@ -176,7 +176,7 @@ class ADM_controller
                 $alunoData = $_POST;
                 $isUpdating = false;
                 $turmas = $this->turmaModel->getAllTurmas();
-                include __DIR__ . '/../views/adm/register_aluno.php';
+                include __DIR__ . '/../views/adm/Register_aluno.php';
             }
             exit();
         }

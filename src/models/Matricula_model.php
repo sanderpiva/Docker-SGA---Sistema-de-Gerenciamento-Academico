@@ -32,8 +32,8 @@ class MatriculaModel {
                 disciplina d ON m.Disciplina_id_disciplina = d.id_disciplina
             LEFT JOIN
                 professor p ON d.Professor_id_professor = p.id_professor
-            JOIN
-                turma t ON a.Turma_id_turma = t.id_turma
+            LEFT JOIN
+                turma t ON d.Turma_id_turma = t.id_turma
             ORDER BY a.nome, d.nome
         ");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
