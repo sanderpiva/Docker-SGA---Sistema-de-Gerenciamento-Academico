@@ -28,13 +28,68 @@ Este projeto consiste em um **Sistema de Gerenciamento Acadêmico (SGA)** rodand
 
 ### Executando no GitHub Codespaces
 
-Ao criar um Codespace, a configuração em `.devcontainer` inicia os contêineres automaticamente. Se precisar iniciar ou reconstruir os serviços manualmente, execute na raiz do repositório:
+A configuração em `.devcontainer/devcontainer.json` automatiza a inicialização:
+
+* Ao criar um Codespace, `postCreateCommand` constrói as imagens e inicia os serviços.
+* Toda vez que o Codespace é iniciado ou reaberto, `postStartCommand` garante que os serviços do Docker Compose estejam em execução.
+
+Assim, não é necessário iniciar os contêineres manualmente após abrir o Codespace. A aplicação fica disponível pela porta encaminhada **8080**; se o navegador não abrir automaticamente, acesse a aba **Portas** e clique em **Abrir no navegador**.
+
+Se precisar iniciar ou reconstruir os serviços manualmente, execute na raiz do repositório:
 
 ```bash
 docker compose up -d --build
 ```
 
-A aplicação estará disponível pela porta encaminhada **8080**. Abra a aba **Portas** e clique em **Abrir no navegador**. Localmente, acesse `http://localhost:8080`.
+Localmente, acesse `http://localhost:8080`.
+
+**Persistência ao recriar o Codespace:** os dados do MySQL ficam em um volume Docker vinculado àquele ambiente. Reabrir o mesmo Codespace mantém o volume; apagar o Codespace e criar outro pode apagar esse volume e os dados salvos nele. Nesse caso, o MySQL inicializa um banco novo e carrega automaticamente os dados de teste de `src/sql/init.sql`. Para manter dados importantes entre ambientes, faça backup do banco antes de apagar o Codespace e copie o arquivo para fora dele.
+
+#### Fazer backup antes de apagar o Codespace
+
+1. No terminal do Codespace, na pasta raiz do projeto, crie um dump do banco:
+
+   ```bash
+   docker compose exec -T mysql sh -c 'exec mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction --routines --triggers --add-drop-database --databases gerenciamento_academico_completo' > backup-sga.sql
+   ```
+
+2. Confira se o arquivo foi criado e não está vazio:
+
+   ```bash
+   test -s backup-sga.sql && ls -lh backup-sga.sql
+   ```
+
+3. **Copie o arquivo para o seu computador antes de apagar o Codespace.** Em um terminal local com o [GitHub CLI](https://cli.github.com/) instalado e autenticado (`gh auth login`), descubra o nome do Codespace e copie o dump:
+
+   ```bash
+   gh codespace list
+   gh codespace cp -c NOME_DO_CODESPACE remote:/workspaces/Docker-SGA---Sistema-de-Gerenciamento-Academico/backup-sga.sql ./backup-sga.sql
+   ```
+
+   Substitua `NOME_DO_CODESPACE` pelo nome exibido por `gh codespace list`. Guarde o arquivo em um local seguro. O dump contém os dados do banco: não o envie para um repositório público nem o inclua em um commit.
+
+#### Restaurar o backup em um Codespace
+
+1. Crie o novo Codespace e aguarde a inicialização dos serviços.
+2. No terminal local, copie o arquivo de backup para o novo Codespace:
+
+   ```bash
+   gh codespace cp -c NOME_DO_NOVO_CODESPACE ./backup-sga.sql remote:/workspaces/Docker-SGA---Sistema-de-Gerenciamento-Academico/backup-sga.sql
+   ```
+
+3. No terminal do novo Codespace, na pasta raiz do projeto, confira se o MySQL está saudável:
+
+   ```bash
+   docker compose ps
+   ```
+
+   Aguarde o serviço `mysql` aparecer como `healthy`. Então restaure o dump:
+
+   ```bash
+   docker compose exec -T mysql sh -c 'exec mysql -uroot -p"$MYSQL_ROOT_PASSWORD"' < backup-sga.sql
+   ```
+
+   **Atenção:** o dump foi criado com `--add-drop-database`; restaurá-lo substitui completamente o banco `gerenciamento_academico_completo` atual pelo conteúdo do backup. Confira o nome do Codespace e do arquivo antes de executar.
 
 Para acompanhar a inicialização:
 
