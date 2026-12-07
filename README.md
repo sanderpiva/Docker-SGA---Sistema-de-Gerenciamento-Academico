@@ -48,19 +48,20 @@ Configurações para acesso via Docker Desktop ou cliente SQL:
 
 ## 🔑 Acesso para Testes
 
-Utilize as seguintes credenciais pré-configuradas para explorar as permissões de cada nível:
+A seguir, sugestão de credenciais para o sistema. 
+Caso ao rodar o docker essas credenciais não estejam pré-configuradas, crie as suas próprias para explorar as permissões de cada nível:
 
 ### 🛡️ Administrador (ADM)
 * **Login:** `admin`
 * **Senha:** `admin123`
 
 ### 👨‍🏫 Professor
-* **Login:** `judas@gmail.com`
+* **Login:** `lucas@gmail.com`
 * **Senha:** `1234`
 
 ### 🎓 Aluno
 * **Login:** `marilia@gmail.com`
-* **Senha:** `1234`
+* **Senha:** `3456`
 ---
 ## 🚀 Algumas fotos do sistema operando
 <br><br>
